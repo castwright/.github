@@ -14,14 +14,14 @@ Castwright is a live streaming and production app for streamers, DJs and VJs. It
 | Repo | What it is |
 |---|---|
 | [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, hardware encode, and multistreaming to Twitch, YouTube, SRT and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
-| [**desk**](https://github.com/castwright/desk) | The desk. A native Qt (PySide6) control app with scenes, a scene editor, mixer, preview, docks, hit list and stats. It drives the engine over the same public API everything else uses. |
+| [**booth**](https://github.com/castwright/booth) | The booth, where you run the show from. A native Qt (PySide6) control app with scenes, a scene editor, mixer, preview, docks, hit list and stats. It drives the engine over the same public API everything else uses. |
 
 ## Why it's built this way
 
-- **The engine is headless; the UI is a client.** The desk, a script, a tablet browser and a Stream Deck all get the same API and the same power. Nothing is desk-only.
+- **The engine is headless; the UI is a client.** The booth, a script, a tablet browser and a Stream Deck all get the same API and the same power. Nothing is booth-only.
 - **Every source is isolated.** Cameras, screen capture, browser overlays and network feeds each run on their own. One dies, the program doesn't, and it comes back on its own when it can.
 - **Encode once → fan out.** One encode per canvas feeds every destination. Each destination has its own buffer and its own reconnects, so a flaky platform never takes the others down with it.
-- **Stream events and overlays, built in.** Twitch and YouTube follows, subs, gifts, bits, Super Chats and memberships drive a hit list, totals, goals, an alert box and a gifter leaderboard. The engine serves them, themed with the same tokens as the desk. No third-party overlay service is needed for the basics.
+- **Stream events and overlays, built in.** Twitch and YouTube follows, subs, gifts, bits, Super Chats and memberships drive a hit list, totals, goals, an alert box and a gifter leaderboard. The engine serves them, themed with the same tokens as the booth. No third-party overlay service is needed for the basics.
 - **Your existing setup keeps working.** Scene collections import from OBS, and Stream Deck, Touch Portal and Streamer.bot keep talking obs-websocket.
 - **Sized for the machine it actually runs on.** It's built and measured on a 4 GB integrated GPU at a repair bench that streams live. That's a working machine, not a gaming rig. The GPU budget is measured, not guessed.
 
