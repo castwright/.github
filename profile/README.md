@@ -1,0 +1,36 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/castwright/castwright/main/assets/logos/icon.svg" alt="Castwright" width="112">
+</p>
+
+<h1 align="center">Castwright</h1>
+<p align="center"><b>Streaming software that stays up.</b></p>
+
+Castwright is a live streaming and production app for streamers, DJs and VJs. It started as "OBS crashed mid-set again" and turned into an actual project. A source dies, a browser overlay hangs, a plugin falls over, and the program output keeps rolling with the dead piece marked offline.
+
+**Crash isolation beats features.**
+
+## The repos
+
+| Repo | What it is |
+|---|---|
+| [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, hardware encode, and multistreaming to Twitch, YouTube, SRT and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
+| [**desk**](https://github.com/castwright/desk) | The desk. A native Qt (PySide6) control app with scenes, a scene editor, mixer, preview, docks, hit list and stats. It drives the engine over the same public API everything else uses. |
+
+## Why it's built this way
+
+- **The engine is headless; the UI is a client.** The desk, a script, a tablet browser and a Stream Deck all get the same API and the same power. Nothing is desk-only.
+- **Every source is isolated.** Cameras, screen capture, browser overlays and network feeds each run on their own. One dies, the program doesn't, and it comes back on its own when it can.
+- **Encode once → fan out.** One encode per canvas feeds every destination. Each destination has its own buffer and its own reconnects, so a flaky platform never takes the others down with it.
+- **Stream events and overlays, built in.** Twitch and YouTube follows, subs, gifts, bits, Super Chats and memberships drive a hit list, totals, goals, an alert box and a gifter leaderboard. The engine serves them, themed with the same tokens as the desk. No third-party overlay service is needed for the basics.
+- **Your existing setup keeps working.** Scene collections import from OBS, and Stream Deck, Touch Portal and Streamer.bot keep talking obs-websocket.
+- **Sized for the machine it actually runs on.** It's built and measured on a 4 GB integrated GPU at a repair bench that streams live. That's a working machine, not a gaming rig. The GPU budget is measured, not guessed.
+
+What it isn't: an OBS clone. The scope comes from real rigs (a repair bench, a DJ booth, a venue stream over SRT), and the answer to everything else is no until it isn't.
+
+## Where it's at
+
+Pre-1.0, and in use on a real bench stream. Linux (KDE Plasma on Wayland) comes first, then macOS, with Windows later. Expect rough edges and frequent releases.
+
+## Getting involved
+
+Issues live in each repo. The engine is AGPL-3.0-or-later. Contributions need a DCO sign-off (`git commit -s`), and there's no CLA.
