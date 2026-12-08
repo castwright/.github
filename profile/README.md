@@ -16,12 +16,14 @@ Castwright is a live streaming and production app for streamers, DJs and VJs. It
 | [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, hardware encode, and multistreaming to Twitch, YouTube, SRT and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
 | [**booth**](https://github.com/castwright/booth) | The booth, where you run the show from. A native Qt (PySide6) control app with scenes, a scene editor, mixer, preview, docks, hit list and stats. It drives the engine over the same public API everything else uses. |
 
+The engine repo also carries the [Stream Deck plugin](https://github.com/castwright/castwright/tree/main/streamdeck) (go live, cut scenes, mute, BRB, the hit list), [castwright-relay](https://github.com/castwright/castwright/blob/main/docs/relay.md) for Ko-fi tips, and the [plugin API spec](https://github.com/castwright/castwright/blob/main/docs/plugin-api.md).
+
 ## Why it's built this way
 
 - **The engine is headless; the UI is a client.** The booth, a script, a tablet browser and a Stream Deck all get the same API and the same power. Nothing is booth-only.
 - **Every source is isolated.** Cameras, screen capture, browser overlays and network feeds each run on their own. One dies, the program doesn't, and it comes back on its own when it can.
 - **Encode once → fan out.** One encode per canvas feeds every destination. Each destination has its own buffer and its own reconnects, so a flaky platform never takes the others down with it.
-- **Stream events and overlays, built in.** Twitch and YouTube follows, subs, gifts, bits, Super Chats and memberships drive a hit list, totals, goals, an alert box and a gifter leaderboard. The engine serves them, themed with the same tokens as the booth. No third-party overlay service is needed for the basics.
+- **Stream events and overlays, built in.** Twitch and YouTube follows, subs, gifts, bits, Super Chats and memberships, plus StreamElements and Ko-fi tips, drive a hit list, totals, goals, an alert box, a ticker and a gifter leaderboard. The engine serves them, themed with the same tokens as the booth. No third-party overlay service is needed for the basics.
 - **Your existing setup keeps working.** Scene collections import from OBS, and Stream Deck, Touch Portal and Streamer.bot keep talking obs-websocket.
 - **Sized for the machine it actually runs on.** It's built and measured on a 4 GB integrated GPU at a repair bench that streams live. That's a working machine, not a gaming rig. The GPU budget is measured, not guessed.
 
@@ -33,4 +35,4 @@ Pre-1.0, and in use on a real bench stream. Linux (KDE Plasma on Wayland) comes 
 
 ## Getting involved
 
-Issues live in each repo. The engine is AGPL-3.0-or-later. Contributions need a DCO sign-off (`git commit -s`), and there's no CLA.
+Issues live in each repo, and [CONTRIBUTING](https://github.com/castwright/castwright/blob/main/CONTRIBUTING.md) has the ground rules. The engine is AGPL-3.0-or-later; the plugin API is MIT OR Apache-2.0, so plugins can be under any licence. Contributions need a DCO sign-off (`git commit -s`), and there's no CLA.
