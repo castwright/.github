@@ -5,7 +5,7 @@
 <h1 align="center">Castwright</h1>
 <p align="center"><b>Streaming software that stays up.</b></p>
 
-Castwright is a live streaming and production app for streamers, DJs and VJs. It started as "OBS crashed mid-set again" and turned into an actual project. A source dies, a browser overlay hangs, a plugin falls over, and the program output keeps rolling with the dead piece marked offline.
+Castwright is a live streaming and production app. It started as "OBS crashed mid-set again" and turned into an actual project. A source dies, a browser overlay hangs, a plugin falls over, and the program output keeps rolling with the dead piece marked offline.
 
 **Crash isolation beats features.**
 
@@ -13,10 +13,10 @@ Castwright is a live streaming and production app for streamers, DJs and VJs. It
 
 | Repo | What it is |
 |---|---|
-| [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, hardware encode, and multistreaming to Twitch, YouTube, SRT and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
+| [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, hardware encode, and multistreaming to Twitch, YouTube (or any RTMP(S) platform) and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
 | [**booth**](https://github.com/castwright/booth) | The booth, where you run the show from. A native Qt (PySide6) control app with scenes, a scene editor, mixer, preview, docks, chat, hit list, stats and a plugin manager. It drives the engine over the same public API everything else uses. |
 | [**duplexchat**](https://github.com/castwright/duplexchat) | Twitch and YouTube chat in one place: an overlay, a dock you can reply from, and stream info for both platforms. It's Castwright's chat plugin, and it runs on its own with OBS too. Go, one small executable. |
-| [**announcer**](https://github.com/castwright/announcer) | One go-live message to Discord, Bluesky, Twitch and YouTube at once, with a preview per platform and a retry for any post that didn't land. A Castwright plugin, or on its own. Go. |
+| [**announcer**](https://github.com/castwright/announcer) | One go-live message to Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube at once, with a preview per platform and a retry for any post that didn't land. A Castwright plugin, or on its own. Go. |
 
 The engine repo also carries the [Stream Deck plugin](https://github.com/castwright/castwright/tree/main/streamdeck) (go live, cut scenes, mute, BRB, the hit list), [castwright-relay](https://github.com/castwright/castwright/blob/main/docs/relay.md) for Ko-fi and Buy Me a Coffee tips, and the [plugin API spec](https://github.com/castwright/castwright/blob/main/docs/plugin-api.md).
 
@@ -30,11 +30,11 @@ The engine repo also carries the [Stream Deck plugin](https://github.com/castwri
 - **Your existing setup keeps working.** Scene collections import from OBS, and Stream Deck, Touch Portal and Streamer.bot keep talking obs-websocket.
 - **Sized for the machine it actually runs on.** It's built and measured on a 4 GB integrated GPU at a repair bench that streams live. That's a working machine, not a gaming rig. The GPU budget is measured, not guessed.
 
-What it isn't: an OBS clone. The scope comes from real rigs (a repair bench, a DJ booth, a venue stream over SRT), and the answer to everything else is no until it isn't.
+What it isn't: an OBS clone. The scope comes from one real rig, a repair bench that streams live, and the answer to everything else is no until it isn't.
 
 ## Where it's at
 
-Pre-1.0, and in use on a real bench stream. Linux (KDE Plasma on Wayland) comes first, then macOS, with Windows later. Expect rough edges and frequent releases.
+Pre-1.0, and in use on a real bench stream. Linux (KDE Plasma on Wayland) is what runs the show. A macOS engine builds and ships, but Mac work is paused, and Windows isn't started. Expect rough edges and frequent releases.
 
 ## Getting involved
 
