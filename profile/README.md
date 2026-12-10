@@ -36,6 +36,8 @@ What it isn't: an OBS clone. The scope comes from one real rig, a repair bench t
 
 Pre-1.0, and in use on a real bench stream. Linux (KDE Plasma on Wayland) is what runs the show. A macOS engine builds and ships, but Mac work is paused, and Windows isn't started. Expect rough edges and frequent releases.
 
+We ran it head to head with OBS on the bench, with the same scenes and the same encode. Castwright delivered every camera frame, and it used more CPU and encoder time to do it. [The numbers and how to rerun it](https://github.com/castwright/castwright/blob/main/docs/benchmarks/obs-vs-castwright.md).
+
 ## Getting involved
 
 Issues live in each repo, and [CONTRIBUTING](https://github.com/castwright/castwright/blob/main/CONTRIBUTING.md) has the ground rules. The engine and the booth are AGPL-3.0-or-later. The plugin API is MIT OR Apache-2.0, so plugins can be under any licence — duplexchat and announcer are MIT. Contributions need a DCO sign-off (`git commit -s`), and there's no CLA.
