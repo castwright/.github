@@ -15,10 +15,10 @@ Castwright is a live streaming and production app. It started as "OBS crashed mi
 |---|---|
 | [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, hardware encode, and multistreaming to Twitch, YouTube (or any RTMP(S) platform) and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
 | [**booth**](https://github.com/castwright/booth) | The booth, where you run the show from. A native Qt (PySide6) control app with scenes, a scene editor, mixer, preview, docks, chat, hit list, stats and a plugin manager. It drives the engine over the same public API everything else uses. |
-| [**duplexchat**](https://github.com/castwright/duplexchat) | Twitch and YouTube chat in one place: an overlay, a dock you can reply from, and stream info for both platforms. It's Castwright's chat plugin, and it runs on its own with OBS too. Go, one small executable. |
+| [**duplexchat**](https://github.com/castwright/duplexchat) | Stream chat that goes both ways: one feed in from Twitch and YouTube, on an overlay and a dock you can reply from, plus stream info for both platforms and themes you can edit live. It's Castwright's chat plugin, and it runs on its own with OBS too. Go, one small executable. |
 | [**announcer**](https://github.com/castwright/announcer) | One go-live message to Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube at once, with a preview per platform and a retry for any post that didn't land. A Castwright plugin, or on its own. Go. |
 
-The engine repo also carries the [Stream Deck plugin](https://github.com/castwright/castwright/tree/main/streamdeck) (go live, cut scenes, mute, BRB, the hit list), [castwright-relay](https://github.com/castwright/castwright/blob/main/docs/relay.md) for Ko-fi and Buy Me a Coffee tips, and the [plugin API spec](https://github.com/castwright/castwright/blob/main/docs/plugin-api.md).
+The engine repo also carries the [Stream Deck plugin](https://github.com/castwright/castwright/tree/main/streamdeck) (go live, cut scenes, mute, BRB, the hit list), [castwright-relay](https://github.com/castwright/castwright/blob/main/docs/relay.md) for Ko-fi and Buy Me a Coffee tips and Patreon pledges, and the [plugin API spec](https://github.com/castwright/castwright/blob/main/docs/plugin-api.md).
 
 ## Why it's built this way
 
@@ -26,7 +26,7 @@ The engine repo also carries the [Stream Deck plugin](https://github.com/castwri
 - **Every source is isolated.** Cameras, screen capture, browser overlays and network feeds each run on their own. One dies, the program doesn't, and it comes back on its own when it can.
 - **Plugins are programs, not libraries.** A plugin runs as its own process in any language, with its own scoped token, and the engine restarts it if it dies. Nothing loads into the engine, so a bad plugin can't take the stream down.
 - **Encode once → fan out.** One encode per canvas feeds every destination. Each destination has its own buffer and its own reconnects, so a flaky platform never takes the others down with it.
-- **Stream events and overlays, built in.** Twitch and YouTube follows, subs, gifts, bits, Super Chats and memberships, plus StreamElements, Ko-fi and Buy Me a Coffee tips, drive a hit list, totals, goals, an alert box, a ticker and a gifter leaderboard. The engine serves them, themed with the same tokens as the booth. No third-party overlay service is needed for the basics.
+- **Stream events and overlays, built in.** Twitch and YouTube follows, subs, gifts, bits, Super Chats and memberships, plus StreamElements, Streamlabs, Ko-fi and Buy Me a Coffee tips and Patreon pledges, drive a hit list, totals, goals, an alert box, a ticker and a gifter leaderboard. The engine serves them, themed with the same tokens as the booth. No third-party overlay service is needed for the basics.
 - **Your existing setup keeps working.** Scene collections import from OBS, and Stream Deck, Touch Portal and Streamer.bot keep talking obs-websocket.
 - **Sized for the machine it actually runs on.** It's built and measured on a 4 GB integrated GPU at a repair bench that streams live. That's a working machine, not a gaming rig. The GPU budget is measured, not guessed.
 
