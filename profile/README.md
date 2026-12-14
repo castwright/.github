@@ -13,7 +13,7 @@ Castwright is a live streaming and production app. It started as "OBS crashed mi
 
 | Repo | What it is |
 |---|---|
-| [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, hardware encode, and multistreaming to Twitch, YouTube (or any RTMP(S) platform) and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
+| [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, an audio mixer with buses, ducking and mic noise suppression, hardware encode, and multistreaming to Twitch, YouTube (or any RTMP(S) platform) and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
 | [**booth**](https://github.com/castwright/booth) | The booth, where you run the show from. A native Qt (PySide6) control app with scenes, a scene editor, mixer, preview, docks, chat, hit list, stats and a plugin manager. It drives the engine over the same public API everything else uses. |
 | [**duplexchat**](https://github.com/castwright/duplexchat) | Stream chat that goes both ways: one feed in from Twitch and YouTube, on an overlay and a dock you can reply from, plus stream info for both platforms and themes you can edit live. It's Castwright's chat plugin, and it runs on its own with OBS too. Go, one small executable. |
 | [**announcer**](https://github.com/castwright/announcer) | One go-live message to Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube at once, with a preview per platform and a retry for any post that didn't land. A Castwright plugin, or on its own. Go. |
