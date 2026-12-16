@@ -13,8 +13,8 @@ Castwright is a live streaming and production app. It started as "OBS crashed mi
 
 | Repo | What it is |
 |---|---|
-| [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture, compositing, an audio mixer with buses, ducking and mic noise suppression, hardware encode, and multistreaming to Twitch, YouTube (or any RTMP(S) platform) and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
-| [**booth**](https://github.com/castwright/booth) | The booth, where you run the show from. A native Qt (PySide6) control app with scenes, a scene editor, mixer, preview, docks, chat, hit list, stats and a plugin manager. It drives the engine over the same public API everything else uses. |
+| [**castwright**](https://github.com/castwright/castwright) | The engine. It's headless, written in Rust on GStreamer and wgpu, and handles capture (USB, SRT and RTSP cameras, with their controls in the engine), compositing, an audio mixer with buses, ducking and mic noise suppression, hardware encode, and multistreaming to Twitch, YouTube (or any RTMP(S) platform) and a local recording. It has its own HTTP/WebSocket API and also speaks obs-websocket. |
+| [**booth**](https://github.com/castwright/booth) | The booth, where you run the show from. A native Qt (PySide6) control app with scenes, a scene editor with camera controls, mixer, preview, docks, chat, hit list, polls, stats and a plugin manager. It drives the engine over the same public API everything else uses. |
 | [**duplexchat**](https://github.com/castwright/duplexchat) | Stream chat that goes both ways: one feed in from Twitch and YouTube, on an overlay and a dock you can reply from, plus stream info for both platforms and themes you can edit live. It's Castwright's chat plugin, and it runs on its own with OBS too. Go, one small executable. |
 | [**announcer**](https://github.com/castwright/announcer) | One go-live message to Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube at once, with a preview per platform and a retry for any post that didn't land. A Castwright plugin, or on its own. Go. |
 
@@ -36,7 +36,7 @@ What it isn't: an OBS clone. The scope comes from one real rig, a repair bench t
 
 Pre-1.0, and in use on a real bench stream. Linux (KDE Plasma on Wayland) is what runs the show. A macOS engine builds and ships, but Mac work is paused, and Windows isn't started. Expect rough edges and frequent releases.
 
-We ran it head to head with OBS on the bench, with the same scenes and the same encode. Castwright delivered every camera frame, and it used more CPU and encoder time to do it. [The numbers and how to rerun it](https://github.com/castwright/castwright/blob/main/docs/benchmarks/obs-vs-castwright.md).
+We ran it head to head with OBS on the bench, with the same scenes and the same encode, then fixed what each run found and ran it again. In the latest run Castwright matched OBS on what viewers get and on CPU, used about 90 MiB less VRAM, and spent a little more video-encoder time. [The numbers and how to rerun it](https://github.com/castwright/castwright/blob/main/docs/benchmarks/obs-vs-castwright.md).
 
 ## Getting involved
 
