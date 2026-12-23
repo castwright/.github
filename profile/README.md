@@ -18,7 +18,7 @@ Castwright is a live streaming and production app. It started as "OBS crashed mi
 | [**chatwright**](https://github.com/castwright/chatwright) | Stream chat that goes both ways: one feed in from Twitch and YouTube, on an overlay and a dock you can reply from, plus stream info for both platforms and themes you can edit live. It's Castwright's chat plugin, and it runs on its own with OBS too. Go, one small executable. |
 | [**announcewright**](https://github.com/castwright/announcewright) | One go-live message to Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube at once, with a preview per platform and a retry for any post that didn't land. A Castwright plugin, or on its own. Go. |
 | [**questwright**](https://github.com/castwright/questwright) | An idle RPG your viewers play while they watch: one hero each, the same one on Twitch, YouTube, Kick, Discord and IRC. Early — the game engine's in, nothing's stream-ready yet. Go. |
-| [**spritewright**](https://github.com/castwright/spritewright) | Chat avatars that walk around on stream, for Castwright and OBS, and Linux-friendly. Just started — there's no code yet. |
+| [**spritewright**](https://github.com/castwright/spritewright) | Chat avatars that walk around on stream, and Linux-friendly. Run it and add it to OBS as a browser source, or drop it into Castwright as a plugin. |
 
 The engine repo also carries the [Stream Deck plugin](https://github.com/castwright/castwright/tree/main/streamdeck) (go live, cut scenes, mute, BRB, the hit list), [castwright-relay](https://github.com/castwright/castwright/blob/main/docs/relay.md) for Ko-fi and Buy Me a Coffee tips and Patreon pledges, and the [plugin API spec](https://github.com/castwright/castwright/blob/main/docs/plugin-api.md).
 
