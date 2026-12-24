@@ -38,7 +38,7 @@ What it isn't: an OBS clone. The scope comes from one real rig, a repair bench t
 
 Pre-1.0, and in use on a real bench stream. Linux (KDE Plasma on Wayland) is what runs the show. A macOS engine builds and ships, but Mac work is paused, and Windows isn't started. Expect rough edges and frequent releases.
 
-We ran it head to head with OBS on the bench, with the same scenes and the same encode, then fixed what each run found and ran it again. In the latest run Castwright matched OBS on what viewers get and on CPU, used about 90 MiB less VRAM, and spent a little more video-encoder time. [The numbers and how to rerun it](https://github.com/castwright/castwright/blob/main/docs/benchmarks/obs-vs-castwright.md).
+We ran it head to head with OBS on the bench, with the same scenes and the same encode, then fixed what each run found and ran it again. At 720p Castwright ended up level with OBS on what viewers get and on CPU, and left the rest of the machine lighter. At 1080p with more overlays it used more CPU than OBS (2.14 cores against 1.30) and more memory, but about half the VRAM. [The numbers and how to rerun it](https://github.com/castwright/castwright/blob/main/docs/benchmarks/obs-vs-castwright.md).
 
 ## Getting involved
 
